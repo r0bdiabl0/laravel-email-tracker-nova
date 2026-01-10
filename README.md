@@ -1,0 +1,129 @@
+# Laravel Email Tracker - Nova Plugin
+
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/r0bdiabl0/laravel-email-tracker-nova.svg?style=flat-square)](https://packagist.org/packages/r0bdiabl0/laravel-email-tracker-nova)
+[![License](https://img.shields.io/packagist/l/r0bdiabl0/laravel-email-tracker-nova.svg?style=flat-square)](https://packagist.org/packages/r0bdiabl0/laravel-email-tracker-nova)
+
+A **Laravel Nova v4/v5 admin panel plugin** for [Laravel Email Tracker](https://github.com/r0bdiabl0/laravel-email-tracker). Provides resources for managing your email tracking data.
+
+## Features
+
+- **Sent Emails Resource** - Browse, search, and filter sent emails
+- **Bounces Resource** - View bounce records with type badges
+- **Complaints Resource** - Track spam complaints
+- **Provider Filtering** - Filter by email provider
+- **Read-Only** - Safe viewing without accidental modifications
+- **Nova v4 & v5 Compatible**
+
+## Requirements
+
+- PHP 8.2+
+- Laravel 11.0+
+- Laravel Nova 4.0+ or 5.0+
+- [r0bdiabl0/laravel-email-tracker](https://github.com/r0bdiabl0/laravel-email-tracker) ^1.0
+
+## Installation
+
+First, install the main email tracker package if you haven't:
+
+```bash
+composer require r0bdiabl0/laravel-email-tracker
+php artisan email-tracker:install
+```
+
+Then install the Nova plugin:
+
+```bash
+composer require r0bdiabl0/laravel-email-tracker-nova
+```
+
+The resources are auto-registered via the service provider.
+
+Optionally publish the config:
+
+```bash
+php artisan vendor:publish --tag=email-tracker-nova-config
+```
+
+## Resources
+
+### Sent Emails
+
+Browse all tracked emails with:
+- Search by recipient email or message ID
+- Filter by provider (SES, Resend, Mailgun, etc.)
+- Filter by delivery status
+- View delivery, bounce, and complaint status
+
+### Bounces
+
+View bounce records with:
+- Permanent vs Transient type badges
+- Provider filtering
+- Link to original sent email
+
+### Complaints
+
+View spam complaints with:
+- Type badge (spam, abuse)
+- Provider filtering
+- Link to original sent email
+
+## Configuration
+
+```php
+// config/email-tracker-nova.php
+
+return [
+    'navigation' => [
+        'group' => 'Email Tracker',
+    ],
+
+    'resources' => [
+        'sent_emails' => true,
+        'bounces' => true,
+        'complaints' => true,
+    ],
+
+    'default_days' => 30,
+];
+```
+
+## Customizing Resources
+
+If you need to customize the resources, you can extend them:
+
+```php
+namespace App\Nova;
+
+use R0bdiabl0\EmailTrackerNova\Nova\SentEmail as BaseSentEmail;
+
+class SentEmail extends BaseSentEmail
+{
+    public function fields(NovaRequest $request): array
+    {
+        return array_merge(parent::fields($request), [
+            // Add your custom fields
+        ]);
+    }
+}
+```
+
+Then register your custom resource instead in `NovaServiceProvider`:
+
+```php
+public function resources()
+{
+    Nova::resources([
+        \App\Nova\SentEmail::class,
+        // ...
+    ]);
+}
+```
+
+## Credits
+
+- [Robert Pettique](https://github.com/r0bdiabl0) - Author and maintainer
+
+## License
+
+The MIT License (MIT). Please see [License File](LICENSE) for more information.

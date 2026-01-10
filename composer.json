@@ -1,0 +1,42 @@
+{
+    "name": "r0bdiabl0/laravel-email-tracker-nova",
+    "description": "Laravel Nova v4/v5 admin panel for Laravel Email Tracker - resources, metrics, and dashboards",
+    "keywords": ["Laravel", "Nova", "Email", "Tracking", "Dashboard", "Admin", "Analytics"],
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "r0bdiabl0/laravel-email-tracker": "^1.0",
+        "laravel/nova": "^4.0|^5.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^9.0|^10.0",
+        "phpunit/phpunit": "^11.0",
+        "laravel/pint": "^1.13"
+    },
+    "autoload": {
+        "psr-4": {
+            "R0bdiabl0\\EmailTrackerNova\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "R0bdiabl0\\EmailTrackerNova\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "R0bdiabl0\\EmailTrackerNova\\EmailTrackerNovaServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "scripts": {
+        "test": "phpunit",
+        "format": "pint"
+    }
+}
