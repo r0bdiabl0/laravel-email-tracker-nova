@@ -5,6 +5,17 @@
 
 A **Laravel Nova v4/v5 admin panel plugin** for [Laravel Email Tracker](https://github.com/r0bdiabl0/laravel-email-tracker). Provides resources for managing your email tracking data.
 
+## Table of Contents
+
+- [Features](#features)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Resources](#resources)
+- [Configuration](#configuration)
+- [Customizing Resources](#customizing-resources)
+- [Credits](#credits)
+- [License](#license)
+
 ## Features
 
 - **Sent Emails Resource** - Browse, search, and filter sent emails
