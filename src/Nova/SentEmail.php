@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace R0bdiabl0\EmailTrackerNova\Nova;
 
 use Laravel\Nova\Fields\Badge;
-use Laravel\Nova\Fields\BelongsTo;
 use Laravel\Nova\Fields\Boolean;
 use Laravel\Nova\Fields\DateTime;
 use Laravel\Nova\Fields\ID;
@@ -71,18 +70,32 @@ class SentEmail extends Resource
                 ->sortable()
                 ->nullable(),
 
-            Boolean::make('Delivered', fn () => $this->delivered_at !== null)
+            Badge::make('Delivered', function () {
+                return $this->resource->delivered_at !== null ? 'Yes' : 'No';
+            })
+                ->map([
+                    'Yes' => 'success',
+                    'No' => 'warning',
+                ])
                 ->onlyOnIndex(),
 
-            Boolean::make('Bounced', fn () => $this->emailBounce()->exists())
-                ->onlyOnIndex()
-                ->falseValue('')
-                ->trueValue('Yes'),
+            Badge::make('Bounced', function () {
+                return $this->resource->emailBounce()->exists() ? 'Yes' : 'No';
+            })
+                ->map([
+                    'Yes' => 'danger',
+                    'No' => 'success',
+                ])
+                ->onlyOnIndex(),
 
-            Boolean::make('Complained', fn () => $this->emailComplaint()->exists())
-                ->onlyOnIndex()
-                ->falseValue('')
-                ->trueValue('Yes'),
+            Badge::make('Complained', function () {
+                return $this->resource->emailComplaint()->exists() ? 'Yes' : 'No';
+            })
+                ->map([
+                    'Yes' => 'danger',
+                    'No' => 'success',
+                ])
+                ->onlyOnIndex(),
 
             Boolean::make('Bounce Tracking', 'bounce_tracking')
                 ->hideFromIndex(),
