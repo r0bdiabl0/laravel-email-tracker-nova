@@ -13,6 +13,7 @@ A **Laravel Nova v4/v5 admin panel plugin** for [Laravel Email Tracker](https://
 - [Resources](#resources)
 - [Configuration](#configuration)
 - [Customizing Resources](#customizing-resources)
+- [Related Packages](#related-packages)
 - [Credits](#credits)
 - [License](#license)
 
@@ -130,6 +131,11 @@ public function resources()
     ]);
 }
 ```
+
+## Related Packages
+
+- [laravel-email-tracker](https://github.com/r0bdiabl0/laravel-email-tracker) - Main email tracking package (required)
+- [laravel-email-tracker-filament](https://github.com/r0bdiabl0/laravel-email-tracker-filament) - Filament admin panel plugin
 
 ## Credits
 
