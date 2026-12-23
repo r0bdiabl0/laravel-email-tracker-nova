@@ -1,0 +1,76 @@
+name: Tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.3', '8.4', '8.5']
+        laravel: ['12', '13']
+        exclude:
+          - php: '8.2'
+            laravel: '13'
+
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:v2
+          coverage: none
+
+      - name: Validate Composer manifest
+        run: composer validate --strict
+
+      - name: Check PHP syntax
+        run: find src tests -type f -name '*.php' -print0 | xargs -0 -n 1 php -l
+
+      - name: Configure Nova or remove it from the CI manifest
+        id: nova
+        env:
+          NOVA_USERNAME: ${{ secrets.NOVA_USERNAME }}
+          NOVA_LICENSE_KEY: ${{ secrets.NOVA_LICENSE_KEY }}
+        run: |
+          if [[ -n "$NOVA_USERNAME" && -n "$NOVA_LICENSE_KEY" ]]; then
+            composer config repositories.nova '{"type":"composer","url":"https://nova.laravel.com","only":["laravel/nova"]}'
+            composer config --global http-basic.nova.laravel.com "$NOVA_USERNAME" "$NOVA_LICENSE_KEY"
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            composer remove laravel/nova --no-update --no-interaction
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Locate public Composer cache
+        if: steps.nova.outputs.enabled == 'false'
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@v5
+        if: steps.nova.outputs.enabled == 'false'
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: composer-${{ runner.os }}-php${{ matrix.php }}-laravel${{ matrix.laravel }}-${{ hashFiles('composer.json') }}
+
+      - name: Install dependencies
+        env:
+          LARAVEL_VERSION: ${{ matrix.laravel }}
+        run: |
+          composer require --dev "laravel/framework:^${LARAVEL_VERSION}.0" --no-update --no-interaction
+          composer update --prefer-dist --no-interaction --no-progress --no-plugins --no-scripts
+
+      - name: Run tests with Nova
+        if: steps.nova.outputs.enabled == 'true'
+        run: vendor/bin/phpunit
+
+      - name: Run tests without Nova
+        if: steps.nova.outputs.enabled == 'false'
+        run: vendor/bin/phpunit --exclude-group nova

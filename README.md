@@ -12,6 +12,7 @@ A **Laravel Nova v4/v5 admin panel plugin** for [Laravel Email Tracker](https://
 - [Installation](#installation)
 - [Resources](#resources)
 - [Configuration](#configuration)
+- [Custom Tracker Models](#custom-tracker-models)
 - [Customizing Resources](#customizing-resources)
 - [Related Packages](#related-packages)
 - [Contributing](#contributing)
@@ -30,11 +31,19 @@ A **Laravel Nova v4/v5 admin panel plugin** for [Laravel Email Tracker](https://
 ## Requirements
 
 - PHP 8.2+
-- Laravel 11.0+
+- Laravel 12 or 13 (tested in CI). Laravel 11 is end of life, and Composer blocks it because of its security advisories.
 - Laravel Nova 4.0+ or 5.0+
-- [r0bdiabl0/laravel-email-tracker](https://github.com/r0bdiabl0/laravel-email-tracker) ^1.0
+- [r0bdiabl0/laravel-email-tracker](https://github.com/r0bdiabl0/laravel-email-tracker) `^1.7`
+
+Laravel 13 requires PHP 8.3+ and a Nova version that supports Laravel 13.
 
 ## Installation
+
+If Nova is new to your application, add its Composer repository to the application's `composer.json`. Nova requires a license. Configure Composer authentication privately using the [official Nova installation guide](https://nova.laravel.com/docs/v5/installation#installing-nova-via-composer).
+
+```bash
+composer config repositories.nova '{"type":"composer","url":"https://nova.laravel.com"}'
+```
 
 First, install the main email tracker package if you haven't:
 
@@ -100,6 +109,10 @@ return [
     'default_days' => 30,
 ];
 ```
+
+## Custom Tracker Models
+
+Configure custom tracker models in `config/email-tracker.php` under `models.sent_email`, `models.email_bounce`, and `models.email_complaint`. Entries you leave unset use the default model classes. Resource lookup resolves the configured models before Nova instantiates their resources.
 
 ## Customizing Resources
 
