@@ -11,7 +11,6 @@ use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
 use Laravel\Nova\Resource;
-use R0bdiabl0\EmailTracker\ModelResolver;
 
 class SentEmail extends Resource
 {
@@ -35,7 +34,6 @@ class SentEmail extends Resource
 
     public function __construct($resource = null)
     {
-        static::$model = ModelResolver::get('sent_email');
         parent::__construct($resource);
     }
 
