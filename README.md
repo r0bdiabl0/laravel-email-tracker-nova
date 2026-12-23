@@ -31,7 +31,7 @@ A **Laravel Nova v4/v5 admin panel plugin** for [Laravel Email Tracker](https://
 ## Requirements
 
 - PHP 8.2+
-- Laravel 11, 12, or 13, subject to the installed dependencies and Nova version
+- Laravel 12 or 13 (tested in CI). Laravel 11 is end of life, and Composer blocks it because of its security advisories.
 - Laravel Nova 4.0+ or 5.0+
 - [r0bdiabl0/laravel-email-tracker](https://github.com/r0bdiabl0/laravel-email-tracker) `^1.7`
 
